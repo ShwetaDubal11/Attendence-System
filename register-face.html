@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Face - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2> Smart Attendance</h2>
+            <ul>
+                <li><a href="dashboard.html"> Dashboard</a></li>
+                <li><a href="register-face.html"> Register Face</a></li>
+                <li><a href="mark-attendance.html"> Auto Attendance</a></li>
+                <li><a href="view-attendance.html"> View Attendance</a></li>
+                <li><a href="manage-students.html"> Manage Students</a></li>
+                <li><a href="#" onclick="logout()"> Logout</a></li>
+            </ul>
+        </nav>
+        <div class="main-content">
+            <h1> Register Face for Automatic Recognition</h1>
+            
+            <div class="registration-container">
+                <div class="register-card">
+                    <h2>Step 1: Select Student</h2>
+                    <select id="studentSelect" class="form-input">
+                        <option value="">-- Select Student --</option>
+                    </select>
+                    
+                    <h2>Step 2: Start Camera</h2>
+                    <button onclick="startRegistrationCamera()" class="btn-primary"> Start Camera</button>
+                    
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay playsinline width="500" height="380"></video>
+                        <canvas id="canvas" style="display:none;"></canvas>
+                    </div>
+                    
+                    <h2>Step 3: Capture & Register Face</h2>
+                    <button onclick="captureAndRegister()" id="registerBtn"  class="btn-success"> Register Face</button>
+                    <button onclick="stopRegistrationCamera()" class="btn-danger"> Stop Camera</button>
+                    
+                    <div id="registrationStatus" class="status-message"></div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Instructions:</h3>
+                    <ul>
+                        <li>Look directly at the camera</li>
+                        <li>Ensure good lighting</li>
+                        <li>Remove glasses/hat if possible</li>
+                        <li>Face should be clearly visible</li>
+                        <li>Each student needs only one registration</li>
+                    </ul>
+                    <div id="registeredList">
+                        <h4> Registered Students:</h4>
+                        <ul id="faceList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

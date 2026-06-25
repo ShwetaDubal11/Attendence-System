@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2> Smart Attendance</h2>
+            <ul>
+                <li><a href="dashboard.html"> Dashboard</a></li>
+                <li><a href="register-face.html"> Register Face</a></li>
+                <li><a href="mark-attendance.html"> Auto Attendance</a></li>
+                <li><a href="view-attendance.html"> View Attendance</a></li>
+                <li><a href="manage-students.html"> Manage Students</a></li>
+                <li><a href="#" onclick="logout()"> Logout</a></li>
+            </ul>
+        </nav>
+        <div class="main-content">
+            <h1>Manage Students</h1>
+            
+            <div class="add-student">
+                <h3>Add New Student</h3>
+                <div class="form-group">
+                    <input type="text" id="studentId" placeholder="Student ID (e.g., S1004)" class="form-input">
+                    <input type="text" id="studentName" placeholder="Full Name" class="form-input">
+                    <input type="text" id="rfidCard" placeholder="RFID Card No." class="form-input">
+                    <input type="text" id="studentPassword" placeholder="Password (default: student123)" class="form-input">
+                    <button onclick="addStudent()" class="btn-success"> Add Student</button>
+                </div>
+            </div>
+
+            <div class="student-list">
+                <h3> Registered Students</h3>
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead><tr><th>ID</th><th>Name</th><th>RFID</th><th>Face Registered</th><th>Action</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

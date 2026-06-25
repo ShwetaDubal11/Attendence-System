@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2> Smart Attendance</h2>
+            <ul>
+                <li><a href="dashboard.html"> Dashboard</a></li>
+                <li><a href="register-face.html"> Register Face</a></li>
+                <li><a href="mark-attendance.html"> Auto Attendance</a></li>
+                <li><a href="view-attendance.html"> View Attendance</a></li>
+                <li><a href="manage-students.html"> Manage Students</a></li>
+                <li><a href="#" onclick="logout()"> Logout</a></li>
+            </ul>
+        </nav>
+        <div class="main-content">
+            <header>
+                <h1>Admin Dashboard</h1>
+                <p id="welcomeMsg">Welcome, Admin</p>
+            </header>
+            <div class="stats">
+                <div class="card">
+                    <h3> Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+                <div class="card">
+                    <h3> Today's Attendance</h3>
+                    <p id="todayAttendance">0%</p>
+                </div>
+                <div class="card">
+                    <h3> Registered Faces</h3>
+                    <p id="registeredFaces">0</p>
+                </div>
+                <div class="card">
+                    <h3> RFID Devices</h3>
+                    <p>2 Active</p>
+                </div>
+            </div>
+            <div class="recent-activity">
+                <h3> Today's Attendance Records</h3>
+                <div class="table-container">
+                    <table id="todayTable">
+                        <thead>
+                            <tr><th>Time</th><th>Student ID</th><th>Name</th><th>Method</th><th>Status</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

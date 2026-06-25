@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Attendance - Smart Attendance</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2> Smart Attendance</h2>
+            <ul>
+                <li><a href="dashboard.html"> Dashboard</a></li>
+                <li><a href="register-face.html"> Register Face</a></li>
+                <li><a href="mark-attendance.html"> Auto Attendance</a></li>
+                <li><a href="view-attendance.html"> View Attendance</a></li>
+                <li><a href="manage-students.html"> Manage Students</a></li>
+                <li><a href="#" onclick="logout()"> Logout</a></li>
+            </ul>
+        </nav>
+        <div class="main-content">
+            <h1> Automatic Face Recognition Attendance</h1>
+            
+            <div class="auto-attendance-container">
+                <div class="camera-card">
+                    <h2>Live Face Recognition</h2>
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay playsinline width="640" height="480"></video>
+                        <canvas id="overlayCanvas" width="640" height="480" style="position: absolute; margin-left: -640px;"></canvas>
+                    </div>
+                    <div class="recognition-controls">
+                        <button onclick="startAutoRecognition()" class="btn-primary"> Start Automatic Recognition</button>
+                        <button onclick="stopAutoRecognition()" class="btn-danger"> Stop</button>
+                    </div>
+                    <div id="recognitionStatus" class="status-message"></div>
+                </div>
+                
+                <div class="attendance-card">
+                    <h2> Today's Marked Attendance</h2>
+                    <div class="today-attendance-list">
+                        <ul id="todayAttendanceList"></ul>
+                    </div>
+                    <div class="rfid-section">
+                        <h3> RFID Alternative</h3>
+                        <input type="text" id="rfidInput" placeholder="Tap RFID Card">
+                        <button onclick="markByRFID()" class="btn-primary">Mark via RFID</button>
+                        <div id="rfidResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

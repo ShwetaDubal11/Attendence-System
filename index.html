@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h1> Smart Attendance System</h1>
+            <h3>Face Recognition / RFID Based</h3>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username / Student ID" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <select id="role" required>
+                    <option value="">Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="student">Student</option>
+                </select>
+                <button type="submit">Login</button>
+            </form>
+            <p class="demo-credentials">
+                <strong>Demo Credentials:</strong><br>
+                Admin: admin / admin123<br>
+                Student: S1001 / student123<br>
+                Student: S1002 / student456<br>
+                Student: S1003 / student789
+            </p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
